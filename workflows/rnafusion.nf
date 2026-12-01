@@ -265,23 +265,12 @@ workflow RNAFUSION {
         if (max_reads) {
             def seqtk_sample_input = ch_fastqs_merged
                 .map { meta, fastqs ->
-                    def new_meta = meta + [ fastq_count: fastqs.size() ]
-                    [ new_meta, fastqs ]
-                }
-                .transpose(by: 1)
-                .map { meta, fastq ->
-                    def new_meta = meta + [ original_id: meta.id, id: fastq.name.replace(".fastq.gz", "").replace(".fq.gz", "") ]
-                    [ new_meta, fastq, max_reads ]
+                    [ meta, fastqs, max_reads ]
                 }
 
             SEQTK_SAMPLE(seqtk_sample_input)
 
             ch_fastqs_subsampled = SEQTK_SAMPLE.out.reads
-                .map { meta, fastq ->
-                    def new_meta = meta - meta.subMap("fastq_count", "original_id") + [ id: meta.original_id ]
-                    [ groupKey(new_meta, meta.fastq_count), fastq ]
-                }
-                .groupTuple()
         }
 
         // Add optional adapter FASTA to the reads tuple expected by FASTP.

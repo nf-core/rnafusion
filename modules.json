@@ -181,7 +181,7 @@
                     },
                     "seqtk/sample": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "a22ed0628e62c749b14a0bdd4f46c91038356241",
                         "installed_by": ["modules"]
                     },
                     "star/align": {
