@@ -1950,6 +1950,178 @@
             "nextflow": "26.10.5"
         }
     },
+    "stub test arriba - single_end_subsampled": {
+        "content": [
+            31,
+            {
+                "AGAT_CONVERTGFF2BED": {
+                    "agat": "1.6.1"
+                },
+                "ARRIBA_ARRIBA": {
+                    "arriba": "2.5.0"
+                },
+                "BIOAWK": {
+                    "bioawk": 1.0
+                },
+                "CAT_FASTQ": {
+                    "cat": 9.5
+                },
+                "FASTQC_RAW": {
+                    "fastqc": "0.13.0"
+                },
+                "GATK4_BEDTOINTERVALLIST": {
+                    "gatk4": "4.7.0.0"
+                },
+                "GATK4_CREATESEQUENCEDICTIONARY": {
+                    "gatk4": "4.7.0.0"
+                },
+                "GATK4_MARKDUPLICATES": {
+                    "gatk4": "4.7.0.0",
+                    "samtools": 1.24
+                },
+                "GUNZIP": {
+                    "gunzip": 1.13
+                },
+                "PICARD_COLLECTINSERTSIZEMETRICS": {
+                    "picard": "3.5.0"
+                },
+                "PICARD_COLLECTRNASEQMETRICS": {
+                    "picard": "3.5.0"
+                },
+                "SAMTOOLS_FAIDX": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_IDXSTATS": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_STATS": {
+                    "samtools": 1.25
+                },
+                "SEQTK_SAMPLE": {
+                    "seqtk": "1.4-r122"
+                },
+                "STAR_ALIGN": {
+                    "gawk": "5.1.0",
+                    "samtools": 1.21,
+                    "star": "2.7.11b"
+                },
+                "STAR_GENOMEGENERATE": {
+                    "gawk": "5.1.0",
+                    "samtools": 1.21,
+                    "star": "2.7.11b"
+                },
+                "UCSC_GTFTOGENEPRED": {
+                    "ucsc": 482
+                },
+                "WGET_GENCODE": {
+                    "wget": "1.21.4"
+                },
+                "Workflow": {
+                    "nf-core/rnafusion": "v4.2.1dev"
+                }
+            },
+            [
+                "agat",
+                "agat/Homo_sapiens_GRCh38_46.gtf.bed",
+                "arriba",
+                "arriba/test.arriba.fusions.discarded.tsv",
+                "arriba/test.arriba.fusions.tsv",
+                "bioawk",
+                "bioawk/Homo_sapiens_GRCh38_46.gtf_rrna.gtf.gff",
+                "cat",
+                "cat/test.merged.fastq.gz",
+                "fastqc",
+                "fastqc/test.html",
+                "fastqc/test.zip",
+                "multiqc",
+                "multiqc/multiqc_data",
+                "multiqc/multiqc_data/.stub",
+                "multiqc/multiqc_plots",
+                "multiqc/multiqc_plots/.stub",
+                "multiqc/multiqc_report.html",
+                "picard",
+                "picard/test.bai",
+                "picard/test.bam",
+                "picard/test.bam.metrics",
+                "picard/test.cram",
+                "picard/test.cram.crai",
+                "picard/test.rna_metrics",
+                "picard/test_collectinsertsize.pdf",
+                "picard/test_collectinsertsize.txt",
+                "pipeline_info",
+                "pipeline_info/nf_core_rnafusion_software_mqc_versions.yml",
+                "references",
+                "references/GRCh38",
+                "references/GRCh38/gencode_v46",
+                "references/GRCh38/gencode_v46/gencode",
+                "references/GRCh38/gencode_v46/gencode/Homo_sapiens_GRCh38_46.gtf",
+                "references/GRCh38/gencode_v46/gencode/Homo_sapiens_GRCh38_46.gtf.genepred",
+                "references/GRCh38/gencode_v46/gencode/Homo_sapiens_GRCh38_46.gtf.interval_list",
+                "references/GRCh38/gencode_v46/gencode/Homo_sapiens_GRCh38_46.gtf.refflat",
+                "references/GRCh38/gencode_v46/gencode/Homo_sapiens_GRCh38_46_dna_primary_assembly.dict",
+                "references/GRCh38/gencode_v46/gencode/Homo_sapiens_GRCh38_46_dna_primary_assembly.fa",
+                "references/GRCh38/gencode_v46/gencode/Homo_sapiens_GRCh38_46_dna_primary_assembly.fa.fai",
+                "references/GRCh38/gencode_v46/star",
+                "references/GRCh38/gencode_v46/star/Genome",
+                "references/GRCh38/gencode_v46/star/Log.out",
+                "references/GRCh38/gencode_v46/star/SA",
+                "references/GRCh38/gencode_v46/star/SAindex",
+                "references/GRCh38/gencode_v46/star/chrLength.txt",
+                "references/GRCh38/gencode_v46/star/chrName.txt",
+                "references/GRCh38/gencode_v46/star/chrNameLength.txt",
+                "references/GRCh38/gencode_v46/star/chrStart.txt",
+                "references/GRCh38/gencode_v46/star/exonGeTrInfo.tab",
+                "references/GRCh38/gencode_v46/star/exonInfo.tab",
+                "references/GRCh38/gencode_v46/star/geneInfo.tab",
+                "references/GRCh38/gencode_v46/star/genomeParameters.txt",
+                "references/GRCh38/gencode_v46/star/sjdbInfo.txt",
+                "references/GRCh38/gencode_v46/star/sjdbList.fromGTF.out.tab",
+                "references/GRCh38/gencode_v46/star/sjdbList.out.tab",
+                "references/GRCh38/gencode_v46/star/transcriptInfo.tab",
+                "samtools",
+                "samtools/test.Aligned.sortedByCoord.bam",
+                "samtools/test.flagstat",
+                "samtools/test.idxstats",
+                "samtools/test.stats",
+                "seqtk",
+                "seqtk/test.subsampled_test.merged.fastq.gz",
+                "star",
+                "star/test.Aligned.sortedByCoord.bam.bai",
+                "star/test.Aligned.sortedByCoord.out.bam",
+                "star/test.Aligned.sortedByCoord.out.bam.bai",
+                "star/test.Aligned.unsort.out.bam",
+                "star/test.Chimeric.out.junction",
+                "star/test.Log.final.out",
+                "star/test.Log.out",
+                "star/test.Log.progress.out",
+                "star/test.ReadsPerGene.out.tab",
+                "star/test.SJ.out.tab",
+                "star/test.Signal.UniqueMultiple.str1.out.bg",
+                "star/test.Signal.UniqueMultiple.str1.out.wig",
+                "star/test.out.sam",
+                "star/test.sortedByCoord.out.bam",
+                "star/test.tab",
+                "star/test.toTranscriptome.out.bam",
+                "star/test.unmapped_1.fastq.gz",
+                "star/test.unmapped_2.fastq.gz",
+                "star/testXd.out.bam"
+            ]
+        ],
+        "timestamp": "2026-12-02T10:44:11.529242346",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    },
     "stub test salmon": {
         "content": [
             15,
@@ -2052,7 +2224,7 @@
     },
     "stub test arriba - subsampled": {
         "content": [
-            30,
+            31,
             {
                 "AGAT_CONVERTGFF2BED": {
                     "agat": "1.6.1"
@@ -2062,6 +2234,9 @@
                 },
                 "BIOAWK": {
                     "bioawk": 1.0
+                },
+                "CAT_FASTQ": {
+                    "cat": 9.5
                 },
                 "FASTQC_RAW": {
                     "fastqc": "0.13.0"
@@ -2134,6 +2309,9 @@
                 "arriba/test.arriba.fusions.tsv",
                 "bioawk",
                 "bioawk/Homo_sapiens_GRCh38_46.gtf_rrna.gtf.gff",
+                "cat",
+                "cat/test_1.merged.fastq.gz",
+                "cat/test_2.merged.fastq.gz",
                 "fastqc",
                 "fastqc/test.html",
                 "fastqc/test.zip",
@@ -2188,8 +2366,8 @@
                 "samtools/test.idxstats",
                 "samtools/test.stats",
                 "seqtk",
-                "seqtk/test.subsampled_reads_1.fastq.gz",
-                "seqtk/test.subsampled_reads_2.fastq.gz",
+                "seqtk/test.subsampled_test_1.merged.fastq.gz",
+                "seqtk/test.subsampled_test_2.merged.fastq.gz",
                 "star",
                 "star/test.Aligned.sortedByCoord.bam.bai",
                 "star/test.Aligned.sortedByCoord.out.bam",
@@ -2212,7 +2390,7 @@
                 "star/testXd.out.bam"
             ]
         ],
-        "timestamp": "2026-12-02T10:23:09.863763099",
+        "timestamp": "2026-12-02T10:42:45.356791017",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
