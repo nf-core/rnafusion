@@ -270,7 +270,25 @@ workflow RNAFUSION {
 
             SEQTK_SAMPLE(seqtk_sample_input)
 
-            ch_fastqs_subsampled = SEQTK_SAMPLE.out.reads
+            // SEQTK_SAMPLE emits its outputs through a glob, which orders them by file name.
+            // Restore the order of the input files so the mates of a pair are never swapped.
+            ch_fastqs_subsampled = ch_fastqs_merged
+                .join(SEQTK_SAMPLE.out.reads, failOnMismatch:true, failOnDuplicate:true)
+                .map { meta, fastqs, subsampled ->
+                    def subsampled_files = [subsampled].flatten()
+                    def ordered = [fastqs].flatten().collect { fastq ->
+                        // The module names its outputs <prefix>_<input file name>, with the extension set to .fastq.gz
+                        def suffix = "_" + fastq.name.replaceAll(/\.f(ast)?q\.gz$/, '.fastq.gz')
+                        // Take the shortest match in case one input file name ends with the name of another
+                        subsampled_files
+                            .findAll { file -> file.name.endsWith(suffix) }
+                            .min { file -> file.name.size() }
+                    }
+                    if (ordered.contains(null) || ordered.toSet().size() != subsampled_files.size()) {
+                        error("Could not match the subsampled FASTQ files of sample '${meta.id}' to their input files")
+                    }
+                    [ meta, ordered.size() == 1 ? ordered[0] : ordered ]
+                }
         }
 
         // Add optional adapter FASTA to the reads tuple expected by FASTP.

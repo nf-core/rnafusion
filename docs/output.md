@@ -24,6 +24,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Picard](#picard) - Collect QC metrics
 - [FastQC](#fastqc) - Raw read QC
 - [Salmon](#salmon) - Normalized gene expression calculation
+- [Seqtk](#seqtk) - Subsampling of the input FASTQ files (optional)
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -88,6 +89,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 ├── picard
 ├── pipeline_info
 ├── salmon
+├── seqtk
 ├── star
 ├── starfusion
 ├── stringtie
@@ -349,6 +351,18 @@ Picard CollectRnaMetrics and picard MarkDuplicates share the same output directo
 </details>
 
 Folder containing the quantification results
+
+### Seqtk
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `seqtk`
+  - `<sample>.subsampled_<fastq file name>.fastq.gz`
+
+</details>
+
+Subsampled FASTQ files. This folder is only created when `--max_reads` is set. These are the FASTQ files used as input for the rest of the pipeline.
 
 ### STAR
 
