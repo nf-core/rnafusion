@@ -407,6 +407,9 @@ It is possible to subsample FASTQ files (especially useful for fastq files with 
 
 To ensure reproducible subsampling, the seed of `seqtk sample` is set to 100 by default. This can be changed using the `--seqtk_sample_seed <integer>` parameter.
 
+> [!NOTE]
+> The pipeline uses the term RAW FASTQ and TRIMMED FASTQ. Given that the subsampling happens before running FASTQC, the RAW FASTQ is the subsampled FASTQ. The RAW FASTQ then gets trimmed into the TRIMMED FASTQ.
+
 ### Troubleshooting
 
 #### GstrandBit issues
