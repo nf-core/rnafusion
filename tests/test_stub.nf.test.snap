@@ -2052,7 +2052,7 @@
     },
     "stub test arriba - subsampled": {
         "content": [
-            31,
+            30,
             {
                 "AGAT_CONVERTGFF2BED": {
                     "agat": "1.6.1"
@@ -2188,8 +2188,8 @@
                 "samtools/test.idxstats",
                 "samtools/test.stats",
                 "seqtk",
-                "seqtk/reads_1.subsampled.fastq.gz",
-                "seqtk/reads_2.subsampled.fastq.gz",
+                "seqtk/test.subsampled_reads_1.fastq.gz",
+                "seqtk/test.subsampled_reads_2.fastq.gz",
                 "star",
                 "star/test.Aligned.sortedByCoord.bam.bai",
                 "star/test.Aligned.sortedByCoord.out.bam",
@@ -2212,7 +2212,7 @@
                 "star/testXd.out.bam"
             ]
         ],
-        "timestamp": "2026-11-24T14:47:30.693580021",
+        "timestamp": "2026-12-02T10:23:09.863763099",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
