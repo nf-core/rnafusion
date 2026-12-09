@@ -362,7 +362,7 @@ Folder containing the quantification results
 
 </details>
 
-Subsampled FASTQ files. This folder is only created when `--max_reads` is set. These are the FASTQ files used as input for the rest of the pipeline.
+Subsampled FASTQ files. This folder is only created when `--max_reads` is greater than 0. These are the FASTQ files used as input for the rest of the pipeline.
 
 ### STAR
 

@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+1. Set the default of `--max_reads` to `0`, which disables subsampling [#885](https://github.com/nf-core/rnafusion/pull/885)
+
 ### Fixed
 
 1. Made `CTATSPLICING_PREPGENOMELIB` args a closure so it can use typed parameters [#881](https://github.com/nf-core/rnafusion/pull/881)

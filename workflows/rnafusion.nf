@@ -260,7 +260,7 @@ workflow RNAFUSION {
         def ch_fastqs_merged = CAT_FASTQ.out.reads
             .mix(ch_fastqs_merge.no_merge)
 
-        // Subsample reads if max_reads is specified
+        // Subsample reads if max_reads is greater than 0
         def ch_fastqs_subsampled = ch_fastqs_merged
         if (max_reads) {
             def seqtk_sample_input = ch_fastqs_merged
