@@ -176,7 +176,7 @@ params {
     // FASTP: Inputs with fewer than this reads will be filtered out of the "reads" output channel
     min_trimmed_reads: Integer = 1
 
-    // Maximum number of reads allowed in the input fastq files. Whenever the number of reads is bigger, the pipeline will subsample. 0 disables subsampling
+    // Maximum number of reads to keep per input FASTQ file: files with more reads are randomly subsampled to this number. 0 disables subsampling
     max_reads: Integer = 0
 
     // Seed for the seqtk subsampling, useful for reproducibility
