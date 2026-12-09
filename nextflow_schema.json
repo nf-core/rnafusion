@@ -137,8 +137,9 @@
                 "max_reads": {
                     "type": "integer",
                     "fa_icon": "fas fa-search-plus",
-                    "description": "Maximum number of reads allowed in a single input fastq file (will be double this amount of reads for paired end fastq files). Whenever the number of reads is bigger, the pipeline will subsample. Leave unset to skip subsampling.",
-                    "minimum": 2
+                    "description": "Maximum number of reads allowed in a single input fastq file (will be double this amount of reads for paired end fastq files). Whenever the number of reads is bigger, the pipeline will subsample. Set to 0 to skip subsampling.",
+                    "minimum": 0,
+                    "default": 0
                 },
                 "seqtk_sample_seed": {
                     "type": "integer",
