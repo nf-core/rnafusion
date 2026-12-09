@@ -125,7 +125,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -466,7 +466,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -732,7 +732,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -960,7 +960,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -1042,7 +1042,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -1159,7 +1159,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -1401,7 +1401,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -1571,7 +1571,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -1753,7 +1753,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -2026,7 +2026,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -2163,7 +2163,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -2298,7 +2298,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -2434,7 +2434,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
@@ -2605,7 +2605,7 @@
                     "wget": "1.21.4"
                 },
                 "Workflow": {
-                    "nf-core/rnafusion": "v4.2.1dev"
+                    "nf-core/rnafusion": "v4.2.1"
                 }
             },
             [
