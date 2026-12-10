@@ -3,6 +3,22 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v4.2.1 - [2026-12-XX]
+
+### Added
+
+1. Added the `--max_reads` parameter to subsample FASTQ files before trimming. Whenever this value has not been given, the pipeline will not subsample. [#882](https://github.com/nf-core/rnafusion/pull/882)
+
+### Changed
+
+1. Set the default of `--max_reads` to `0`, which disables subsampling [#885](https://github.com/nf-core/rnafusion/pull/885)
+
+### Fixed
+
+1. Made `CTATSPLICING_PREPGENOMELIB` args a closure so it can use typed parameters [#881](https://github.com/nf-core/rnafusion/pull/881)
+
+### Tool version updates
+
 ## v4.2.0 - [2026-11-12]
 
 ### Added

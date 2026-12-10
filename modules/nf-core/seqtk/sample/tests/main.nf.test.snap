@@ -1,0 +1,188 @@
+{
+    "sarscov2_sample_singlend_fqgz_stub": {
+        "content": [
+            {
+                "reads": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.sampled_test_1.fastq.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "versions_seqtk": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            },
+            {
+                "versions": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T15:51:35.124398374",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    },
+    "sarscov2_sample_pairedend_fqgz": {
+        "content": [
+            {
+                "reads": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        [
+                            "test.sampled_test_1.fastq.gz:md5,e5f44fafd7351c5abb9925a075132941",
+                            "test.sampled_test_2.fastq.gz:md5,b8e8bdabeac41e066052d1ea3abcf68e"
+                        ]
+                    ]
+                ],
+                "versions_seqtk": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            },
+            {
+                "versions": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T15:51:24.711188313",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    },
+    "sarscov2_sample_singleend_fqgz": {
+        "content": [
+            {
+                "reads": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.sampled_test_1.fastq.gz:md5,e5f44fafd7351c5abb9925a075132941"
+                    ]
+                ],
+                "versions_seqtk": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            },
+            {
+                "versions": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T15:51:19.419000134",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    },
+    "sarscov2_sample_singleend_frac": {
+        "content": [
+            {
+                "reads": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.sampled_test_1.fastq.gz:md5,7552511dcd914f5183d80fae459bf917"
+                    ]
+                ],
+                "versions_seqtk": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            },
+            {
+                "versions": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T15:51:40.426290753",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    },
+    "sarscov2_sample_pairedend_fqgz - stub": {
+        "content": [
+            {
+                "reads": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        [
+                            "test.sampled_test_1.fastq.gz:md5,68b329da9893e34099c7d8ad5cb9c940",
+                            "test.sampled_test_2.fastq.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        ]
+                    ]
+                ],
+                "versions_seqtk": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            },
+            {
+                "versions": [
+                    [
+                        "SEQTK_SAMPLE",
+                        "seqtk",
+                        "1.4-r122"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T15:51:29.924999978",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    }
+}

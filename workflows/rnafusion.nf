@@ -6,6 +6,7 @@
 
 include { BUILD_REFERENCES              }   from '../subworkflows/local/build_references'
 include { CAT_FASTQ                     }   from '../modules/nf-core/cat/fastq/main'
+include { SEQTK_SAMPLE                  }   from '../modules/nf-core/seqtk/sample/main'
 include { FASTQ_FASTQC_UMITOOLS_FASTP   }   from '../subworkflows/nf-core/fastq_fastqc_umitools_fastp/main'
 include { QC_WORKFLOW                   }   from '../subworkflows/local/qc_workflow'
 include { STARFUSION_DETECT             }   from '../modules/nf-core/starfusion/detect/main'
@@ -73,6 +74,7 @@ workflow RNAFUSION {
     min_trimmed_reads
     trim_tail_fusioncatcher
     tools_cutoff
+    max_reads
     // booleans
     references_only
     save_trimmed_fail
@@ -258,8 +260,39 @@ workflow RNAFUSION {
         def ch_fastqs_merged = CAT_FASTQ.out.reads
             .mix(ch_fastqs_merge.no_merge)
 
+        // Subsample reads if max_reads is greater than 0
+        def ch_fastqs_subsampled = ch_fastqs_merged
+        if (max_reads) {
+            def seqtk_sample_input = ch_fastqs_merged
+                .map { meta, fastqs ->
+                    [ meta, fastqs, max_reads ]
+                }
+
+            SEQTK_SAMPLE(seqtk_sample_input)
+
+            // SEQTK_SAMPLE emits its outputs through a glob, which orders them by file name.
+            // Restore the order of the input files so the mates of a pair are never swapped.
+            ch_fastqs_subsampled = ch_fastqs_merged
+                .join(SEQTK_SAMPLE.out.reads, failOnMismatch:true, failOnDuplicate:true)
+                .map { meta, fastqs, subsampled ->
+                    def subsampled_files = [subsampled].flatten()
+                    def ordered = [fastqs].flatten().collect { fastq ->
+                        // The module names its outputs <prefix>_<input file name>, with the extension set to .fastq.gz
+                        def suffix = "_" + fastq.name.replaceAll(/\.f(ast)?q\.gz$/, '.fastq.gz')
+                        // Take the shortest match in case one input file name ends with the name of another
+                        subsampled_files
+                            .findAll { file -> file.name.endsWith(suffix) }
+                            .min { file -> file.name.size() }
+                    }
+                    if (ordered.contains(null) || ordered.toSet().size() != subsampled_files.size()) {
+                        error("Could not match the subsampled FASTQ files of sample '${meta.id}' to their input files")
+                    }
+                    [ meta, ordered.size() == 1 ? ordered[0] : ordered ]
+                }
+        }
+
         // Add optional adapter FASTA to the reads tuple expected by FASTP.
-        def ch_fastqs_with_adapters = ch_fastqs_merged.map { meta, fastqs ->
+        def ch_fastqs_with_adapters = ch_fastqs_subsampled.map { meta, fastqs ->
             [ meta, fastqs, adapter_fasta ? file(adapter_fasta, checkIfExists: true) : [] ]
         }
 
