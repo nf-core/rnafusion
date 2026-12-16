@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 1. Fixed FusionInspector failing the run when it can't test any fusion of a sample, because all of them are within a single gene or have genes missing from the STAR-Fusion reference. These samples now skip FusionInspector with a warning [#886](https://github.com/nf-core/rnafusion/issues/886)
+2. Pinned the default of `--annot_filter_url` to the version that belongs to the default `--fusion_annot_lib` (v0.3.0), because the file at the previous URL was replaced with one for a newer library [#889](https://github.com/nf-core/rnafusion/pull/889)
 
 ### Tool version updates
 

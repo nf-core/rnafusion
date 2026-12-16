@@ -480,7 +480,7 @@
                     "pattern": "^https?://.*",
                     "description": "URL to annotation filter rule file",
                     "help_text": "Provide a valid HTTP/HTTPS URL pointing to the annotation filter rule file (typically a Perl module).",
-                    "default": "https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/AnnotFilterRule.pm",
+                    "default": "https://raw.githubusercontent.com/FusionAnnotator/CTAT_HumanFusionLib/v0.3.0/fusion_lib_data/AnnotFilterRuleLib/AnnotFilterRule.pm",
                     "fa_icon": "fas fa-filter"
                 }
             },

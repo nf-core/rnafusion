@@ -150,7 +150,7 @@ params {
     pfam_file: String = "http://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam${params.pfam_version}/Pfam-A.hmm.gz"
 
     // URL to annotation filter rule file
-    annot_filter_url: String = 'https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/AnnotFilterRule.pm'
+    annot_filter_url: String = 'https://raw.githubusercontent.com/FusionAnnotator/CTAT_HumanFusionLib/v0.3.0/fusion_lib_data/AnnotFilterRuleLib/AnnotFilterRule.pm'
 
     // Path to starindex references
     starindex_ref: String = getGenomeAttribute("starindex_ref", params.genomes, params.genome)
