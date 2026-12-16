@@ -255,6 +255,8 @@ This directory contains FastQC reports for the fastp trimmed reads.
 
 [FusionInspector](https://github.com/FusionInspector/FusionInspector/tree/master) performs a validation of fusion transcript predictions. Possibility to use `--fusioninspector_limitSjdbInsertNsj` to set limitSjdbInsertNsj to anything other than the default 1000000.
 
+FusionInspector can only test fusions between two different genes that are in the annotation of the STAR-Fusion reference. Samples without such fusions skip FusionInspector, and therefore have no VCF file or Arriba visualisation. Their fusions are still reported by the callers and fusion-report.
+
 ### Fusion-report
 
 Please note that fusion-report is executed from fork https://github.com/Clinical-Genomics/fusion-report

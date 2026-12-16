@@ -39,7 +39,20 @@ workflow FUSIONINSPECTOR_WORKFLOW {
             ch_reads_fusion = reads.join(ch_fusion_list)
         }
 
-        FUSIONINSPECTOR( ch_reads_fusion, ch_starfusion_ref)
+        // FusionInspector fails when it can't test any of the fusions, so skip it for those samples
+        def ch_annotated_genes = ch_starfusion_ref.map { _meta, reference -> [ [names: readAnnotatedGenes(reference)] ] }
+        def ch_fusioninspector_input = ch_reads_fusion
+            .combine(ch_annotated_genes)
+            .branch { meta, sample_reads, fusions, genes ->
+                testable: hasTestableFusions(fusions, genes.names)
+                    return [ meta, sample_reads, fusions ]
+                not_testable: true
+                    return meta
+            }
+        ch_fusioninspector_input.not_testable
+            .subscribe { meta -> log.warn("FUSIONINSPECTOR can't test any fusion of sample '${meta.id}', because they are within a single gene or their genes are missing from the STAR-Fusion reference. Skipping FUSIONINSPECTOR and its VCF and visualisation steps for this sample.") }
+
+        FUSIONINSPECTOR( ch_fusioninspector_input.testable, ch_starfusion_ref)
 
         // Stub runs create empty files, which would otherwise keep the visualisation out of the stub tests
         def tsv_nonempty = FUSIONINSPECTOR.out.tsv.filter { _meta, file -> workflow.stubRun || (file.exists() && file.size() > 0) }
@@ -75,4 +88,37 @@ workflow FUSIONINSPECTOR_WORKFLOW {
 
     emit:
         ch_arriba_visualisation = ch_arriba_visualisation
+}
+
+// Get the IDs and names of the genes in the annotation that FusionInspector uses
+def readAnnotatedGenes(reference) {
+    def gene_spans = reference.resolve('ref_annot.gtf.gene_spans')
+    if (!gene_spans.exists()) {
+        return [] as Set
+    }
+    return gene_spans.readLines()
+        .collect { line -> line.split('\t') }
+        .findAll { columns -> columns.size() > 5 }
+        .collectMany { columns -> [ columns[0], columns[5] ] }
+        .toSet()
+}
+
+// Check if FusionInspector can test at least one fusion in the list.
+// It ignores fusions of a gene with itself and fusions with genes that are not annotated.
+def hasTestableFusions(fusion_list, annotated_genes) {
+    def fusions = fusion_list.readLines()
+        .findAll { line -> line.trim() && !line.startsWith('#') }
+        .collect { line -> line.tokenize()[0].split(/--|::/).toList() }
+
+    // Leave empty lists and other formats to FusionInspector
+    if (!fusions || fusions.any { genes -> genes.size() != 2 }) {
+        return true
+    }
+
+    return fusions.any { genes ->
+        genes[0] != genes[1] && (!annotated_genes || genes.every { gene ->
+            // FusionInspector can split readthrough genes into their parts
+            gene in annotated_genes || gene.tokenize('-').every { part -> part in annotated_genes }
+        })
+    }
 }
