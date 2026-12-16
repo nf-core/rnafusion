@@ -3,6 +3,18 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v4.2.2dev - [unreleased]
+
+### Added
+
+### Changed
+
+### Fixed
+
+1. Fixed the strands being dropped from the VCF for fusions that FusionInspector doesn't find. `ORIENTATION` was `nan,nan` and `ALT` always used the `+,+` notation, even when fusion-report had the strands [#787](https://github.com/nf-core/rnafusion/issues/787)
+
+### Tool version updates
+
 ## v4.2.1 - [2026-12-XX]
 
 ### Added

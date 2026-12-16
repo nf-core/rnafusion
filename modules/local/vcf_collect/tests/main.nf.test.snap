@@ -76,7 +76,7 @@
                         {
                             "id": "test_sample"
                         },
-                        "test_sample_fusion_data.vcf:md5,0ae5bd8c5b24ffbec7ae617feec91583"
+                        "test_sample_fusion_data.vcf:md5,b7df356cb2d1c040354624bb195e6c4d"
                     ]
                 ],
                 "vcf": [
@@ -84,7 +84,7 @@
                         {
                             "id": "test_sample"
                         },
-                        "test_sample_fusion_data.vcf:md5,0ae5bd8c5b24ffbec7ae617feec91583"
+                        "test_sample_fusion_data.vcf:md5,b7df356cb2d1c040354624bb195e6c4d"
                     ]
                 ],
                 "versions_python": [
@@ -103,10 +103,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-05-19T12:30:08.028668815",
+        "timestamp": "2026-12-16T22:16:37.621597",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.1"
+            "nextflow": "26.10.7"
         }
     }
 }
