@@ -41,7 +41,7 @@ nextflow_workflow {
                         "https://github.com/nf-core/test-datasets/raw/refs/heads/rnafusion/testdata/human/test_starfusion_dfam.hmm.h3m",
                         "https://github.com/nf-core/test-datasets/raw/refs/heads/rnafusion/testdata/human/test_starfusion_dfam.hmm.h3p"
                     ]
-                    input[6] = "https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/AnnotFilterRule.pm"
+                    input[6] = "https://raw.githubusercontent.com/FusionAnnotator/CTAT_HumanFusionLib/v0.3.0/fusion_lib_data/AnnotFilterRuleLib/AnnotFilterRule.pm"
                     """
                 }
             }
@@ -149,7 +149,7 @@ nextflow_workflow {
                         "https://github.com/nf-core/test-datasets/raw/refs/heads/rnafusion/testdata/human/test_starfusion_dfam.hmm.h3m",
                         "https://github.com/nf-core/test-datasets/raw/refs/heads/rnafusion/testdata/human/test_starfusion_dfam.hmm.h3p"
                     ]
-                    input[6] = "https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/AnnotFilterRule.pm"
+                    input[6] = "https://raw.githubusercontent.com/FusionAnnotator/CTAT_HumanFusionLib/v0.3.0/fusion_lib_data/AnnotFilterRuleLib/AnnotFilterRule.pm"
                     """
                 }
             }
@@ -249,6 +249,9 @@ nextflow_workflow {
                     ['ENSG03.1', 'chr3', '1', '100', '+', 'GENE3', 'protein_coding']
                 ].collect { columns -> columns.join('\\t') }.join('\\n') + '\\n'
 
+                def reads = file("\$workDir/reads.fastq.gz")
+                reads.text = ''
+
                 def fusions = [
                     testable:         'GENE1--GENE1\\nGENE1--GENE2\\n',
                     readthrough:      'GENE1-GENE2--GENE3\\n',
@@ -261,7 +264,7 @@ nextflow_workflow {
                     [ [id: id, single_end: true], fusion_list ]
                 }
 
-                input[0] = Channel.fromList(fusions).map { meta, fusion_list -> [ meta, [ fusion_list ] ] }
+                input[0] = Channel.fromList(fusions).map { meta, _fusion_list -> [ meta, [ reads ] ] }
                 input[1] = Channel.fromList(fusions)
                 input[2] = Channel.fromList(fusions)
                 input[3] = Channel.empty()
@@ -282,12 +285,14 @@ nextflow_workflow {
         }
 
         then {
+            // Nextflow 26.10 logs to stderr, older versions to stdout
+            def log_lines = workflow.stdout + workflow.stderr
             def samples = workflow.trace.succeeded().collect { task -> task.name }.findAll { name -> name.contains('FUSIONINSPECTOR (') }.collect { name -> name.tokenize('()')[-1] }.sort()
             assertAll(
                 { assert workflow.success },
                 { assert samples == ['empty', 'readthrough', 'testable'] },
-                { assert workflow.stdout.any { line -> line.contains("any fusion of sample 'intragenic'") } },
-                { assert workflow.stdout.any { line -> line.contains("any fusion of sample 'not_annotated'") } }
+                { assert log_lines.any { line -> line.contains("any fusion of sample 'intragenic'") } },
+                { assert log_lines.any { line -> line.contains("any fusion of sample 'not_annotated'") } }
             )
         }
     }
