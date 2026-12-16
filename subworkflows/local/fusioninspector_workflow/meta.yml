@@ -10,7 +10,6 @@ keywords:
 components:
   - agat/convertspgff2tsv
   - arriba/visualisation
-  - cat/cat
   - fusioninspector
   - vcf_collect
 input:

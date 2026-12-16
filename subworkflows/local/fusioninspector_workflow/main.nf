@@ -1,6 +1,5 @@
 include { AGAT_CONVERTSPGFF2TSV     }                     from '../../../modules/nf-core/agat/convertspgff2tsv/main'
 include { ARRIBA_VISUALISATION     }                      from '../../../modules/nf-core/arriba/visualisation/main'
-include { CAT_CAT }                                       from '../../../modules/nf-core/cat/cat/main'
 include { VCF_COLLECT }                                   from '../../../modules/local/vcf_collect/main'
 include { FUSIONINSPECTOR     }                           from '../../../modules/nf-core/fusioninspector/main'
 
@@ -28,16 +27,19 @@ workflow FUSIONINSPECTOR_WORKFLOW {
 
         ch_fusion_list = ( tools_cutoff > 1 ? fusion_list_filtered : fusion_list )
 
-        if (whitelist)  {
-            ch_whitelist = ch_fusion_list.combine(channel.value(file(whitelist, checkIfExists:true)))
-                            .map { meta, fusions, whitelist_file -> [ meta, [fusions, whitelist_file] ] }
-
-            CAT_CAT(ch_whitelist) // fusioninspector takes care of possible duplicates
-            ch_reads_fusion = reads.join(CAT_CAT.out.file_out )
+        if (whitelist) {
+            def whitelist_fusions = file(whitelist, checkIfExists:true).text
+            // The newline keeps the last and first fusions apart if a file doesn't end with one.
+            // FusionInspector ignores empty lines and duplicate fusions.
+            def ch_combined_lists = ch_fusion_list
+                .collectFile { meta, fusions -> [ "${meta.id}.tsv", "${fusions.text}\n${whitelist_fusions}" ] }
+                .map { fusions -> [ fusions.baseName, fusions ] }
+            ch_fusion_list = ch_fusion_list
+                .map { meta, _fusions -> [ meta.id, meta ] }
+                .join(ch_combined_lists, failOnMismatch:true, failOnDuplicate:true)
+                .map { _id, meta, fusions -> [ meta, fusions ] }
         }
-        else {
-            ch_reads_fusion = reads.join(ch_fusion_list)
-        }
+        ch_reads_fusion = reads.join(ch_fusion_list)
 
         FUSIONINSPECTOR( ch_reads_fusion, ch_starfusion_ref)
 

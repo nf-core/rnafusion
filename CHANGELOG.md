@@ -3,6 +3,18 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v4.2.2dev - [unreleased]
+
+### Added
+
+### Changed
+
+### Fixed
+
+1. Fixed `--whitelist` failing since v4.2.0, because it used the `cat/cat` module, which is deprecated and stops with an error [#754](https://github.com/nf-core/rnafusion/issues/754)
+
+### Tool version updates
+
 ## v4.2.1 - [2026-12-XX]
 
 ### Added

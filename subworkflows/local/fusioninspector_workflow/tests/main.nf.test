@@ -6,7 +6,6 @@ nextflow_workflow {
     config './nextflow.config'
     tag 'subworkflows'
     tag 'subworkflows/fusioninspector_workflow'
-    tag 'cat/cat'
     tag 'subworkflows_nfcore'
     tag 'fusionreport/detect'
     tag 'fusioninspector'
@@ -227,6 +226,67 @@ nextflow_workflow {
             assertAll(
                 { assert workflow.success },
                 { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("FUSIONINSPECTOR_WORKFLOW - whitelist - stub") {
+        options "-stub"
+
+        when {
+            params {
+                outdir       = "test"
+                genomes_base = "test"
+            }
+            workflow {
+                """
+                def reference = file("\$workDir/ctat_genome_lib_build_dir")
+                reference.mkdirs()
+                def reads = file("\$workDir/reads.fastq.gz")
+                reads.text = ''
+                def fusions = ['sample1', 'sample.2'].collect { id ->
+                    def fusion_list = file("\$workDir/\${id}.fusionreport.tsv")
+                    fusion_list.text = "\${id}A--\${id}B\\n"
+                    [ [id: id, single_end: true], fusion_list ]
+                }
+                // No newline at the end of the file
+                def whitelist = file("\$workDir/a_whitelist.tsv")
+                whitelist.text = 'GENE1--GENE2\\nGENE3--GENE4'
+
+                input[0] = Channel.fromList(fusions).map { meta, _fusion_list -> [ meta, [ reads ] ] }
+                input[1] = Channel.fromList(fusions)
+                input[2] = Channel.fromList(fusions)
+                input[3] = Channel.empty()
+                input[4] = Channel.empty()
+                input[5] = Channel.empty()
+                input[6] = Channel.empty()
+                input[7] = Channel.empty()
+                input[8] = Channel.empty()
+                input[9] = Channel.empty()
+                input[10] = Channel.empty()
+                input[11] = Channel.value([ [id: 'reference'], reference ])
+                input[12] = true
+                input[13] = true
+                input[14] = 1
+                input[15] = whitelist
+                """
+            }
+        }
+
+        then {
+            // The fusions that each FUSIONINSPECTOR task gets as input
+            def fusions = [:]
+            new File("$workDir").eachFileRecurse { file ->
+                if (file.name in ['sample1.tsv', 'sample.2.tsv'] && new File(file.parentFile, '.command.run').exists()) {
+                    fusions[file.name] = file.readLines().findAll { line -> line }
+                }
+            }
+            assertAll(
+                { assert workflow.success },
+                { assert fusions == [
+                    'sample1.tsv': ['sample1A--sample1B', 'GENE1--GENE2', 'GENE3--GENE4'],
+                    'sample.2.tsv': ['sample.2A--sample.2B', 'GENE1--GENE2', 'GENE3--GENE4']
+                ] }
             )
         }
     }
