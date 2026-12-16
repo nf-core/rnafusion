@@ -8,7 +8,7 @@ include { BUILD_REFERENCES              }   from '../subworkflows/local/build_re
 include { CAT_FASTQ                     }   from '../modules/nf-core/cat/fastq/main'
 include { SEQTK_SAMPLE                  }   from '../modules/nf-core/seqtk/sample/main'
 include { FASTQ_FASTQC_UMITOOLS_FASTP   }   from '../subworkflows/nf-core/fastq_fastqc_umitools_fastp/main'
-include { QC_WORKFLOW                   }   from '../subworkflows/local/qc_workflow'
+include { BAM_QC_RNASEQ_PICARD          }   from '../subworkflows/nf-core/bam_qc_rnaseq_picard'
 include { STARFUSION_DETECT             }   from '../modules/nf-core/starfusion/detect/main'
 include { BAM_STRINGTIE_MERGE           }   from '../subworkflows/nf-core/bam_stringtie_merge/main'
 include { FUSIONCATCHER_WORKFLOW        }   from '../subworkflows/local/fusioncatcher_workflow'
@@ -544,16 +544,15 @@ workflow RNAFUSION {
         //
 
         if(!skip_qc) {
-            QC_WORKFLOW (
+            BAM_QC_RNASEQ_PICARD (
                 ch_aligned_reads.map { meta, bam, _bai -> [meta, bam] },
+                BUILD_REFERENCES.out.fasta.join(BUILD_REFERENCES.out.fai, failOnMismatch:true, failOnDuplicate:true).collect(),
                 BUILD_REFERENCES.out.refflat,
-                BUILD_REFERENCES.out.fasta,
-                BUILD_REFERENCES.out.fai,
                 BUILD_REFERENCES.out.rrna_interval
             )
-            ch_multiqc_files = ch_multiqc_files.mix(QC_WORKFLOW.out.rnaseq_metrics.collect{ rnaseq_metrics -> rnaseq_metrics[1] })
-            ch_multiqc_files = ch_multiqc_files.mix(QC_WORKFLOW.out.duplicate_metrics.collect{ duplicate_metrics -> duplicate_metrics[1] })
-            ch_multiqc_files = ch_multiqc_files.mix(QC_WORKFLOW.out.insertsize_metrics.collect{ insertsize_metrics -> insertsize_metrics[1] })
+            ch_multiqc_files = ch_multiqc_files.mix(BAM_QC_RNASEQ_PICARD.out.rnaseq_metrics.collect{ rnaseq_metrics -> rnaseq_metrics[1] })
+            ch_multiqc_files = ch_multiqc_files.mix(BAM_QC_RNASEQ_PICARD.out.duplicate_metrics.collect{ duplicate_metrics -> duplicate_metrics[1] })
+            ch_multiqc_files = ch_multiqc_files.mix(BAM_QC_RNASEQ_PICARD.out.insertsize_metrics.collect{ insertsize_metrics -> insertsize_metrics[1] })
         }
     }
     //

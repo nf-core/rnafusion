@@ -95,9 +95,9 @@
                         "installed_by": ["modules"]
                     },
                     "gatk4/markduplicates": {
-                        "branch": "master",
+                        "branch": "subworkflow/bam-qc-rnaseq-picard",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
-                        "installed_by": ["modules"]
+                        "installed_by": ["bam_qc_rnaseq_picard", "modules"]
                     },
                     "gffread": {
                         "branch": "master",
@@ -115,14 +115,14 @@
                         "installed_by": ["modules"]
                     },
                     "picard/collectinsertsizemetrics": {
-                        "branch": "master",
+                        "branch": "subworkflow/bam-qc-rnaseq-picard",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
-                        "installed_by": ["modules"]
+                        "installed_by": ["bam_qc_rnaseq_picard", "modules"]
                     },
                     "picard/collectrnaseqmetrics": {
-                        "branch": "master",
+                        "branch": "subworkflow/bam-qc-rnaseq-picard",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
-                        "installed_by": ["modules"]
+                        "installed_by": ["bam_qc_rnaseq_picard", "modules"]
                     },
                     "picard/collectwgsmetrics": {
                         "branch": "master",
@@ -234,6 +234,11 @@
             },
             "subworkflows": {
                 "nf-core": {
+                    "bam_qc_rnaseq_picard": {
+                        "branch": "subworkflow/bam-qc-rnaseq-picard",
+                        "git_sha": "4b98a102c69b4d961612f07f6947bd54d09cf0f5",
+                        "installed_by": ["subworkflows"]
+                    },
                     "bam_sort_stats_samtools": {
                         "branch": "master",
                         "git_sha": "a582d5633f7df32396681ef4458068e2b509ca91",
