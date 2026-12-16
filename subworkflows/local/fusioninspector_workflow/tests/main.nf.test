@@ -230,4 +230,65 @@ nextflow_workflow {
             )
         }
     }
+
+    test("FUSIONINSPECTOR_WORKFLOW - skip samples without testable fusions - stub") {
+        options "-stub"
+
+        when {
+            params {
+                outdir       = "test"
+                genomes_base = "test"
+            }
+            workflow {
+                """
+                def reference = file("\$workDir/ctat_genome_lib_build_dir")
+                reference.mkdirs()
+                reference.resolve('ref_annot.gtf.gene_spans').text = [
+                    ['ENSG01.1', 'chr1', '1', '100', '+', 'GENE1', 'protein_coding'],
+                    ['ENSG02.1', 'chr2', '1', '100', '+', 'GENE2', 'protein_coding'],
+                    ['ENSG03.1', 'chr3', '1', '100', '+', 'GENE3', 'protein_coding']
+                ].collect { columns -> columns.join('\\t') }.join('\\n') + '\\n'
+
+                def fusions = [
+                    testable:         'GENE1--GENE1\\nGENE1--GENE2\\n',
+                    readthrough:      'GENE1-GENE2--GENE3\\n',
+                    empty:            '',
+                    intragenic:       'GENE1--GENE1\\nGENE2--GENE2\\n',
+                    not_annotated:    'GENE1--UNKNOWN1\\nGENE2--GENE2\\n'
+                ].collect { id, text ->
+                    def fusion_list = file("\$workDir/\${id}.fusionreport.tsv")
+                    fusion_list.text = text
+                    [ [id: id, single_end: true], fusion_list ]
+                }
+
+                input[0] = Channel.fromList(fusions).map { meta, fusion_list -> [ meta, [ fusion_list ] ] }
+                input[1] = Channel.fromList(fusions)
+                input[2] = Channel.fromList(fusions)
+                input[3] = Channel.empty()
+                input[4] = Channel.empty()
+                input[5] = Channel.empty()
+                input[6] = Channel.empty()
+                input[7] = Channel.empty()
+                input[8] = Channel.empty()
+                input[9] = Channel.empty()
+                input[10] = Channel.empty()
+                input[11] = Channel.value([ [id: 'reference'], reference ])
+                input[12] = true
+                input[13] = true
+                input[14] = 1
+                input[15] = null
+                """
+            }
+        }
+
+        then {
+            def samples = workflow.trace.succeeded().collect { task -> task.name }.findAll { name -> name.contains('FUSIONINSPECTOR (') }.collect { name -> name.tokenize('()')[-1] }.sort()
+            assertAll(
+                { assert workflow.success },
+                { assert samples == ['empty', 'readthrough', 'testable'] },
+                { assert workflow.stdout.any { line -> line.contains("any fusion of sample 'intragenic'") } },
+                { assert workflow.stdout.any { line -> line.contains("any fusion of sample 'not_annotated'") } }
+            )
+        }
+    }
 }

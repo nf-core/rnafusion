@@ -3,6 +3,18 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v4.2.2dev - [unreleased]
+
+### Added
+
+### Changed
+
+### Fixed
+
+1. Fixed FusionInspector failing the run when it can't test any fusion of a sample, because all of them are within a single gene or have genes missing from the STAR-Fusion reference. These samples now skip FusionInspector with a warning [#886](https://github.com/nf-core/rnafusion/issues/886)
+
+### Tool version updates
+
 ## v4.2.1 - [2026-12-XX]
 
 ### Added
