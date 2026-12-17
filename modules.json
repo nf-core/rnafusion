@@ -95,7 +95,7 @@
                         "installed_by": ["modules"]
                     },
                     "gatk4/markduplicates": {
-                        "branch": "subworkflow/bam-qc-rnaseq-picard",
+                        "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["bam_qc_rnaseq_picard", "modules"]
                     },
@@ -115,12 +115,12 @@
                         "installed_by": ["modules"]
                     },
                     "picard/collectinsertsizemetrics": {
-                        "branch": "subworkflow/bam-qc-rnaseq-picard",
+                        "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["bam_qc_rnaseq_picard", "modules"]
                     },
                     "picard/collectrnaseqmetrics": {
-                        "branch": "subworkflow/bam-qc-rnaseq-picard",
+                        "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["bam_qc_rnaseq_picard", "modules"]
                     },
@@ -235,8 +235,8 @@
             "subworkflows": {
                 "nf-core": {
                     "bam_qc_rnaseq_picard": {
-                        "branch": "subworkflow/bam-qc-rnaseq-picard",
-                        "git_sha": "4b98a102c69b4d961612f07f6947bd54d09cf0f5",
+                        "branch": "master",
+                        "git_sha": "54de49ce32e4cb7b1cbbeb1a379915dbbdbba917",
                         "installed_by": ["subworkflows"]
                     },
                     "bam_sort_stats_samtools": {
