@@ -453,10 +453,10 @@ def read_fusionreport_csv(file: str) -> pd.DataFrame:
                 "GeneB",
                 "ChromosomeA",
                 "PosA",
-                "StrandA",
+                "Strand1",
                 "ChromosomeB",
                 "PosB",
-                "StrandB",
+                "Strand2",
             ]
         ).rename_axis("Fusion")
     columns_to_iterate = ["starfusion", "arriba", "fusioncatcher"]
@@ -477,17 +477,19 @@ def read_fusionreport_csv(file: str) -> pd.DataFrame:
                 df.at[index, "B"] = df.at[index, column].split("#")[1]
                 df.at[index, "ChromosomeA"] = df.at[index, "A"].split(":")[0]
                 df.at[index, "PosA"] = df.at[index, "A"].split(":")[1]
+                # Same names as the FusionInspector columns, so that vcf_collect can fill in
+                # the strands of fusions that FusionInspector didn't find
                 if "+" in df.at[index, "A"] or "-" in df.at[index, "A"]:
-                    df.at[index, "StrandA"] = df.at[index, "A"].split(":")[2]
+                    df.at[index, "Strand1"] = df.at[index, "A"].split(":")[2]
                 else:
-                    df.at[index, "StrandA"] = ""
+                    df.at[index, "Strand1"] = np.nan
 
                 df.at[index, "ChromosomeB"] = df.at[index, "B"].split(":")[0]
                 df.at[index, "PosB"] = df.at[index, "B"].split(":")[1]
                 if "+" in df.at[index, "B"] or "-" in df.at[index, "B"]:
-                    df.at[index, "StrandB"] = df.at[index, "B"].split(":")[2]
+                    df.at[index, "Strand2"] = df.at[index, "B"].split(":")[2]
                 else:
-                    df.at[index, "StrandB"] = ""
+                    df.at[index, "Strand2"] = np.nan
 
                 break
     df[["GeneA", "GeneB"]] = df["Fusion"].str.split("--", expand=True)
@@ -499,10 +501,10 @@ def read_fusionreport_csv(file: str) -> pd.DataFrame:
             "GeneB",
             "ChromosomeA",
             "PosA",
-            "StrandA",
+            "Strand1",
             "ChromosomeB",
             "PosB",
-            "StrandB",
+            "Strand2",
         ]
     ]
 

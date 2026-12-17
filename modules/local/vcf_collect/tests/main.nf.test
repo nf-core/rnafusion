@@ -77,7 +77,15 @@ nextflow_process {
             assertAll(
                 { assert process.success },
                 { assert path(process.out.vcf[0][1]).readLines().size() == 43 },
-                { assert path(process.out.vcf[0][1]).readLines().find { it.startsWith('#CHROM') } == '#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\ttest_sample' }
+                { assert path(process.out.vcf[0][1]).readLines().find { it.startsWith('#CHROM') } == '#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\ttest_sample' },
+                // The strands come from fusion-report when FusionInspector didn't find the fusion
+                {
+                    def eml4_alk = path(process.out.vcf[0][1]).readLines().find { it.contains('GENEA=EML4;GENEB=ALK;') }
+                    assert eml4_alk.split('\t')[4] == 'N]chr2:29223584]'
+                    assert eml4_alk.contains(';ORIENTATION=+,-;')
+                },
+                // STAR-Fusion reports no strands for this fusion
+                { assert path(process.out.vcf[0][1]).readLines().find { it.contains('GENEA=IGH-@-ext;GENEB=CRLF2;') }.contains(';ORIENTATION=nan,nan;') }
             )
         }
     }
